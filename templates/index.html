@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><h1>Delicious food, delivered simply.</h1><p>Browse restaurants and add your favourites to the cart.</p></section>
+<h2>Restaurants</h2><div class="cards">{% for r in restaurants %}<article class="card"><h3>{{ r.name }}</h3><p>{{ r.location }}</p><p>{{ r.description }}</p></article>{% endfor %}</div>
+<h2>Menu</h2><div class="cards">{% for item in menu %}<article class="card"><h3>{{ item.name }}</h3><small>{{ item.restaurant_name }}</small><p>{{ item.description }}</p><strong>₹{{ '%.2f'|format(item.price) }}</strong>
+<form method="post" action="{{ url_for('cart_add', item_id=item.id) }}"><button>Add to cart</button></form></article>{% endfor %}</div>
+<section class="panel"><h2>Restaurant Management – Add Restaurant</h2><form method="post" action="{{ url_for('add_restaurant') }}" class="form-grid"><input name="name" placeholder="Restaurant name" required><input name="location" placeholder="Location" required><input name="description" placeholder="Description"><button>Add restaurant</button></form></section>
+<section class="panel"><h2>Menu Management – Add Menu Item</h2><form method="post" action="{{ url_for('add_menu_item') }}" class="form-grid"><select name="restaurant_id" required>{% for r in restaurants %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</select><input name="name" placeholder="Food item" required><input name="description" placeholder="Description"><input name="price" type="number" min="1" step="0.01" placeholder="Price" required><button>Add item</button></form></section>
+{% endblock %}
