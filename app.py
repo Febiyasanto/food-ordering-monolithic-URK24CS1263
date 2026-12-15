@@ -59,7 +59,7 @@ def init_db():
                 (r2, "Veg Fried Rice", "Rice tossed with vegetables", 110),
                 (r2, "Paneer Butter Masala", "Paneer in creamy tomato gravy", 150)
             ])
-
+init_db()
 def login_required(fn):
     @wraps(fn)
     def wrapper(*args, **kwargs):
