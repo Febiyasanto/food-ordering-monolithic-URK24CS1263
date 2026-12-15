@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Online Food Ordering Application – Monolithic Architecture
 
 A classroom demonstration built with **Python Flask**, HTML/CSS and SQLite. All eight features are implemented inside one Flask application and use one shared SQLite database.
@@ -40,3 +41,7 @@ The SQLite database is created automatically at `database/food_ordering.db` the 
 
 ## Important classroom note
 This is a local educational demo. Payment is simulated; no real money is charged. For production use, passwords must be securely hashed, role-based admin/delivery access must be added, and a real payment gateway must be integrated.
+=======
+# food-ordering-monolithic-URK24CS1263
+Online Food Ordering Application developed using Flask and SQLite with a Monolithic Architecture. Includes user management, restaurant management, menu management, shopping cart, order management, simulated payment, order tracking, and delivery management.
+>>>>>>> 89a4caa0c444746d0905dfbd355c803000ee0bd6
